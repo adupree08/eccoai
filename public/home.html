@@ -24,7 +24,6 @@
   color-scheme:light;
   --ink:#18171c;
   --ground:#fdfdfd;
-  --faint:#d8d2d5;
   --pink:#f3b4ca;   --wine:#6a1029;
   --green:#0e4636;  --pear:#cfdc6e;
   --red:#c9321a;    --blush:#ffdccf;
@@ -54,7 +53,7 @@ a:focus-visible,.panel:focus-visible{outline:3px solid var(--ink);outline-offset
 .bar nav a:hover,footer a:hover{text-decoration:underline}
 
 .open{display:grid;grid-template-columns:repeat(4,1fr);padding:clamp(36px,5vw,76px) 0 clamp(32px,3.6vw,56px);row-gap:28px;align-items:end}
-.open>*,.further p,.ways li>*,.night>*,.who h2,.call>*,footer>*{margin-inline:var(--gut)}
+.open>*,.further p,.night>*,.who>*,.call>*,footer>*{margin-inline:var(--gut)}
 .open h1{grid-column:1 / 4;font-size:clamp(42px,6.5vw,118px);line-height:.96;letter-spacing:-.05em;text-wrap:balance}
 .open div{grid-column:4;padding-bottom:.4em}
 .open div p+p{margin-top:14px}
@@ -84,21 +83,18 @@ a:focus-visible,.panel:focus-visible{outline:3px solid var(--ink);outline-offset
 .further{padding:clamp(36px,4vw,64px) 0 clamp(90px,11vw,180px);display:grid;grid-template-columns:repeat(4,1fr)}
 .further p{grid-column:1 / 4;font-size:clamp(21px,1.75vw,30px);line-height:1.2;letter-spacing:-.03em;max-width:44ch}
 
-/* A ring rolls along each line as the row rises, inks the words it passes, then closes. --p runs 0 to 1. */
-.ways{padding:0 0 clamp(100px,12vw,200px)}
-.ways ul{display:grid;grid-auto-rows:1fr}
-.ways li{--p:1;position:relative;display:grid;grid-template-columns:repeat(4,1fr);align-items:baseline;padding:clamp(10px,1vw,18px) 0 clamp(20px,2vw,34px)}
-.ways li::before,.ways li:last-child::after{content:"";position:absolute;left:var(--gut);right:var(--gut);top:0;height:1px;background:var(--ink)}
-.ways li:last-child::after{top:auto;bottom:0}
-.ways .track{grid-column:1 / 4;position:relative;font-size:clamp(34px,7.4vw,134px);line-height:1.08;letter-spacing:-.055em}
-.ways h3{font-size:inherit;letter-spacing:inherit;color:var(--faint)}
-.ways h3 span{position:absolute;inset:0;color:var(--ink);clip-path:inset(-10% calc(100% - (var(--p)*(100% - .74em) + .37em)) -10% -10%)}
-.ways .roll{position:absolute;left:calc(var(--p)*(100% - .74em));bottom:.21em;width:.74em;height:.74em;overflow:visible;color:var(--c)}
-.ways li:nth-child(1){--c:var(--wine)}
-.ways li:nth-child(2){--c:var(--green)}
-.ways li:nth-child(3){--c:var(--red)}
-.ways li:nth-child(4){--c:var(--gold)}
-.ways p{grid-column:4}
+/* Services, one at a time. The section pins and a ring rolls along the floor. Each crossing wipes in the next
+   service; the ring then closes while you read it. Without scripts or with reduced motion they simply stack. */
+.slide{position:relative;overflow:hidden;background:var(--f);color:var(--r);padding:clamp(22px,2.4vw,40px) 0 clamp(60px,7vw,110px)}
+.slide h3,.slide p{margin-inline:var(--gut)}
+.slide h3{font-size:min(12.6vw,32vh);line-height:1.04;letter-spacing:-.06em;white-space:nowrap}
+.slide p{font-size:clamp(21px,1.75vw,30px);line-height:1.2;letter-spacing:-.03em;max-width:27ch;text-wrap:balance;margin-top:clamp(12px,1.4vw,24px)}
+.slide svg{display:none}
+.live{height:470vh}
+.live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.live .slide{position:absolute;inset:0;padding-bottom:0}
+.live .slide svg{display:block;position:absolute;left:0;bottom:0;width:min(46vh,72vw);height:min(46vh,72vw);will-change:transform}
+.live .slide div{will-change:transform}
 
 .night{background:var(--band);color:var(--band-on);display:grid;grid-template-columns:repeat(4,1fr);align-items:end;padding:clamp(24px,2.6vw,42px) 0}
 .night figure{grid-column:1 / 4;margin-block:0}
@@ -106,8 +102,8 @@ a:focus-visible,.panel:focus-visible{outline:3px solid var(--ink);outline-offset
 .night .side{grid-column:4;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .night h2{font-size:clamp(26px,2.2vw,40px);line-height:1;letter-spacing:-.045em}
 
-.who{display:grid;grid-template-columns:repeat(4,1fr);padding:clamp(80px,9vw,150px) 0}
-.who h2{grid-column:1 / 5;font-size:clamp(30px,4.5vw,82px);line-height:1.03;letter-spacing:-.045em;text-wrap:balance}
+.who{display:grid;grid-template-columns:repeat(4,1fr);align-items:last baseline;padding:clamp(80px,9vw,150px) 0}
+.who h2{grid-column:1 / 4;font-size:clamp(30px,4.5vw,82px);line-height:1.03;letter-spacing:-.045em;text-wrap:balance}
 
 .call{background:var(--lead);color:var(--lead-on);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:clamp(32px,3.4vw,56px) 0}
 .call .ask{grid-column:1 / 4;font-size:clamp(32px,3.6vw,64px);line-height:.98;letter-spacing:-.05em;text-wrap:balance}
@@ -115,9 +111,9 @@ a:focus-visible,.panel:focus-visible{outline:3px solid var(--ink);outline-offset
 .loop{grid-column:4;justify-self:start;width:calc(100% - 2*var(--gut));max-width:280px;aspect-ratio:1;border-radius:50%;border:clamp(34px,3.3vw,46px) solid var(--lead-on);display:grid;place-items:center;text-align:center;text-decoration:none;font-size:clamp(20px,1.7vw,26px);line-height:1.05;letter-spacing:-.045em;transition:background .25s,color .25s}
 .loop:hover{background:var(--lead-on);color:var(--lead)}
 
-footer{--q:1;background:var(--pink);color:var(--wine);display:grid;grid-template-columns:repeat(4,1fr);align-items:start;padding:clamp(28px,3vw,48px) 0 clamp(22px,2.4vw,40px);overflow:hidden}
+footer{--q:1;background:var(--pink);color:var(--wine);display:grid;grid-template-columns:repeat(4,1fr);align-items:start;padding:clamp(20px,1.8vw,30px) 0 clamp(16px,1.5vw,24px);overflow:hidden}
 footer .say{grid-column:1 / 3;font-size:clamp(21px,1.75vw,30px);line-height:1.15;letter-spacing:-.03em;max-width:24ch}
-footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));height:auto;margin-top:clamp(48px,6vw,100px);overflow:visible}
+footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));height:auto;margin-top:-3.6vw;overflow:visible}
 .sign .spin{transform-box:fill-box;transform-origin:center;transform:rotate(calc((var(--q) - 1)*300deg))}
 .sign .drop{fill:var(--gold);transform:translateY(calc((var(--q) - 1)*190px))}
 
@@ -138,13 +134,14 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
   .classes{display:block;padding-top:0}
   .classes li{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 var(--gut);padding:18px 0;border-bottom:1px solid var(--ink)}
   .further p{grid-column:1 / 5}
-  .ways .track,.ways p{grid-column:1 / 5}
-  .ways p{margin-top:8px;max-width:34ch}
   .night figure,.night .side{grid-column:1 / 5;padding:0}
   .night .side{margin-top:32px;gap:20px}
+  .who{display:block}
+  .who p{margin-top:24px;max-width:44ch}
   .call .ask,.loop{grid-column:1 / 5}
   .loop{justify-self:start;max-width:220px;margin-top:28px}
-  footer .say{grid-column:1 / 5;margin-bottom:28px}
+  footer .say{grid-column:1 / 5;margin-bottom:18px}
+  footer .sign{margin-top:0}
   footer ul,footer .where{grid-column:span 2}
 }
 </style>
@@ -198,12 +195,24 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
   <div class="further"><p>Done all four? The advanced courses cover researching your market and automating a whole process, from first inquiry to booked customer. <a href="https://calendly.com/aujena-dupree/30min">Contact us for details</a></p></div>
 
   <section class="ways" id="ways" aria-label="Services">
-    <ul>
-      <li><div class="track"><h3>Public workshops<span aria-hidden="true">Public workshops</span></h3><svg class="roll" viewBox="17.5 17.5 165 165" aria-hidden="true"><circle cx="100" cy="100" r="65" fill="#fdfdfd" stroke="currentColor" stroke-width="35" pathLength="360"/></svg></div><p>Small groups in the Tulsa area, open to any business owner.</p></li>
-      <li><div class="track"><h3>Team training<span aria-hidden="true">Team training</span></h3><svg class="roll" viewBox="17.5 17.5 165 165" aria-hidden="true"><circle cx="100" cy="100" r="65" fill="#fdfdfd" stroke="currentColor" stroke-width="35" pathLength="360"/></svg></div><p>The same classes at your office, anywhere from Tulsa to Norman.</p></li>
-      <li><div class="track"><h3>Private coaching<span aria-hidden="true">Private coaching</span></h3><svg class="roll" viewBox="17.5 17.5 165 165" aria-hidden="true"><circle cx="100" cy="100" r="65" fill="#fdfdfd" stroke="currentColor" stroke-width="35" pathLength="360"/></svg></div><p>One on one, on the thing you are stuck on.</p></li>
-      <li><div class="track"><h3>Built for you<span aria-hidden="true">Built for you</span></h3><svg class="roll" viewBox="17.5 17.5 165 165" aria-hidden="true"><circle cx="100" cy="100" r="65" fill="#fdfdfd" stroke="currentColor" stroke-width="35" pathLength="360"/></svg></div><p>Websites, automations and Claude setups, handed over with a lesson on running them.</p></li>
-    </ul>
+    <div class="stage">
+      <article class="slide p1">
+        <div><h3>Public workshops</h3><p>Small groups in the Tulsa area, open to any business owner.</p></div>
+        <svg viewBox="17.5 17.5 165 165" aria-hidden="true"><circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="35" pathLength="360"/></svg>
+      </article>
+      <article class="slide p2">
+        <div><h3>Team training</h3><p>The same classes at your office, anywhere from Tulsa to Norman.</p></div>
+        <svg viewBox="17.5 17.5 165 165" aria-hidden="true"><circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="35" pathLength="360"/></svg>
+      </article>
+      <article class="slide p3">
+        <div><h3>Private coaching</h3><p>One on one, on the thing you are stuck on.</p></div>
+        <svg viewBox="17.5 17.5 165 165" aria-hidden="true"><circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="35" pathLength="360"/></svg>
+      </article>
+      <article class="slide p4">
+        <div><h3>Built for you</h3><p>Websites, automations and Claude setups, handed over with a lesson on running them.</p></div>
+        <svg viewBox="17.5 17.5 165 165" aria-hidden="true"><circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="35" pathLength="360"/></svg>
+      </article>
+    </div>
   </section>
 
   <section class="night">
@@ -218,6 +227,7 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
 
   <section class="who" id="who">
     <h2>We aren&rsquo;t engineers. We run our own companies on Claude, and we can show you how.</h2>
+    <p>We hosted events during Tulsa Tech Week 2026. In 2027 you can find us at Tulsa Tech Week, OKC Tech Week and Global Entrepreneurship Week. We&rsquo;re members of Tulsa Remote and Gradient and part of the Build in Tulsa network. Anything we teach, we used on our own business first.</p>
   </section>
 
   <section class="call" id="call">
@@ -231,12 +241,11 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
 
 <footer>
   <p class="say">Bring us the thing at the bottom of your list.</p>
-  <p class="where">Tulsa<br>Stillwater<br>Langston<br>Oklahoma City<br>Norman</p>
+  <p class="where">Tulsa, Stillwater, Langston, Oklahoma City and Norman<br>&copy; 2026 eccoai</p>
   <ul>
     <li><a href="#classes">Workshops</a></li>
     <li><a href="#ways">Services</a></li>
     <li><a href="https://calendly.com/aujena-dupree/30min">Book a free call</a></li>
-    <li>&copy; 2026 eccoai</li>
   </ul>
   <svg class="sign" viewBox="0 0 904 236" role="img" aria-label="eccoai"><g fill="none" stroke="currentColor" stroke-width="35"><g class="spin"><circle cx="83" cy="152" r="65" stroke="none"/><circle cx="83" cy="152" r="65" pathLength="360" stroke-dasharray="317 43" transform="rotate(43 83 152)"/></g><g class="spin"><circle cx="262" cy="152" r="65" stroke="none"/><circle cx="262" cy="152" r="65" pathLength="360" stroke-dasharray="278 82" transform="rotate(41 262 152)"/></g><g class="spin"><circle cx="422" cy="152" r="65" stroke="none"/><circle cx="422" cy="152" r="65" pathLength="360" stroke-dasharray="278 82" transform="rotate(41 422 152)"/></g><g class="spin"><circle cx="581" cy="152" r="65" stroke="none"/><circle cx="581" cy="152" r="65"/></g><g class="spin"><circle cx="764" cy="152" r="65" stroke="none"/><circle cx="764" cy="152" r="65"/></g></g><path fill="currentColor" d="M21 137H148V150H165.500V167H21ZM811.500 69.500H846.500V234.500H811.500ZM868.500 69.500H903.500V234.500H868.500Z"/><circle class="drop" cx="886" cy="27" r="23"/></svg>
 </footer>
@@ -267,19 +276,31 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
 
   // Scroll-linked motion, read straight from position so it runs both ways and never gets stuck.
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var rows=[].slice.call(document.querySelectorAll('.ways li')),foot=document.querySelector('footer');
+  var ways=document.querySelector('.ways'),stage=ways.firstElementChild,foot=document.querySelector('footer');
+  var slides=[].slice.call(document.querySelectorAll('.slide')).map(function(el){return {el:el,text:el.firstElementChild,ring:el.querySelector('svg'),arc:el.querySelector('circle')}});
+  if(!calm)ways.classList.add('live');
   function clamp(n){return Math.max(0,Math.min(1,n))}
   function ease(n){return n*n*(3-2*n)}
   function move(){
     if(calm)return;
     var h=innerHeight;
-    rows.forEach(function(li){
-      var p=ease(clamp((h*.95-li.getBoundingClientRect().top)/(h*.55)));
-      var t=li.querySelector('.track'),g=t.querySelector('.roll'),c=g.firstElementChild;
-      var gap=82*(1-clamp((p-.8)/.2)),turn=t.offsetWidth*p/(Math.PI*parseFloat(getComputedStyle(g).width))*360;
-      li.style.setProperty('--p',p);
-      c.setAttribute('stroke-dasharray',gap<.5?'none':(360-gap)+' '+gap);
-      c.setAttribute('transform','rotate('+(41+turn)+' 100 100)');
+    // Time runs 0 to 7 in alternating beats: read, cross, read, cross, read, cross, read.
+    var box=ways.getBoundingClientRect(),W=stage.clientWidth,H=stage.clientHeight;
+    var now=clamp(-box.top/(box.height-H))*7,beat=Math.min(6,Math.floor(now)),part=clamp(now-beat);
+    var i=beat>>1,crossing=beat%2===1,go=crossing?ease(part):0;
+    var D=slides[0].ring.clientWidth,gut=parseFloat(getComputedStyle(slides[0].text.firstElementChild).marginLeft);
+    var far=W-gut-D,side=i%2?gut:far,next=i%2?far:gut,x=side+(next-side)*go;
+    var gap=crossing?82*go:82*(1-clamp(part*1.25)),spin=41+(x-gut)/(Math.PI*D)*360;
+    var leftward=next<side,edge=leftward?W*(1-go):W*go;
+    slides.forEach(function(s,n){
+      var on=n===i||(crossing&&n===i+1);
+      s.el.style.visibility=on?'visible':'hidden';
+      if(!on)return;
+      s.el.style.clipPath=n===i?'none':leftward?'inset(0 0 0 '+edge+'px)':'inset(0 '+(W-edge)+'px 0 0)';
+      s.text.style.transform=n===i?'none':'translateX('+(leftward?1:-1)*(1-go)*W*.18+'px)';
+      s.ring.style.transform='translateX('+x+'px)';
+      s.arc.setAttribute('stroke-dasharray',gap<.5?'none':(360-gap)+' '+gap);
+      s.arc.setAttribute('transform','rotate('+spin+' 100 100)');
     });
     var f=foot.getBoundingClientRect(),end=scrollY+h>=document.documentElement.scrollHeight-2;
     foot.style.setProperty('--q',end?1:ease(clamp((h-f.top)/Math.min(f.height,h))));
@@ -289,7 +310,7 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
   // Large letters carry built-in space on their left. Shift each block so its ink sits on the margin.
   var pen=document.createElement('canvas').getContext('2d');
   function hang(){
-    document.querySelectorAll('.open h1,.track h3,.who h2,.call h2,.call .note,.night h2,.say').forEach(function(el){
+    document.querySelectorAll('.open h1,.slide h3,.who h2,.call h2,.call .note,.night h2,.say').forEach(function(el){
       var f=getComputedStyle(el),size=parseFloat(f.fontSize);
       pen.letterSpacing=f.letterSpacing;
       pen.font=f.fontWeight+' '+size+'px '+f.fontFamily;
