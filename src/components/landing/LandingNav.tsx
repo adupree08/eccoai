@@ -32,7 +32,7 @@ export function LandingNav() {
         }}
       >
         <Link
-          href="/"
+          href="/linkedin"
           style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: 10 }}
         >
           <span

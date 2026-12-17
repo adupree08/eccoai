@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eccoai: Claude workshops for Oklahoma business owners</title>
+<meta name="description" content="Hands-on Claude workshops, team training and coaching for business owners in Tulsa and across Oklahoma. Bring a laptop and one task. Go home with it finished.">
+<link rel="canonical" href="https://www.eccoai.co/">
+<link rel="icon" type="image/svg+xml" href="/ecco-mark.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.eccoai.co/">
+<meta property="og:title" content="eccoai: Claude workshops for Oklahoma business owners">
+<meta property="og:description" content="Hands-on Claude workshops, team training and coaching for business owners in Tulsa and across Oklahoma. Bring a laptop and one task. Go home with it finished.">
+<meta property="og:image" content="https://www.eccoai.co/ecco-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Idea: "ecco" is Italian for "here it is". Its four letters are open rings, one per workshop.
+   A ring closes when the work is finished. The closed ring returns as the diagram and the booking button.
+   One typeface, two weights, square edges, flat color. */
+:root{
+  color-scheme:light;
+  --ink:#18171c;
+  --ground:#fdfdfd;
+  --pink:#f3b4ca;   --wine:#6a1029;
+  --green:#0e4636;  --pear:#cfdc6e;
+  --red:#c9321a;    --blush:#ffdccf;
+  --gold:#f5b824;   --bark:#4b1d0b;
+  --lead:var(--gold); --lead-on:var(--bark);   /* booking section */
+  --band:var(--wine); --band-on:var(--pink);   /* 226 owners section */
+  --type:"Host Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gut:clamp(18px,2.2vw,36px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(--type);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:400}
+ul{list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,.panel:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.panel:focus-visible{outline-offset:-6px}
+::selection{background:var(--pear);color:var(--ink)}
+
+.bar{display:grid;grid-template-columns:repeat(4,1fr);padding:18px var(--gut);align-items:end}
+.bar .name{grid-column:1 / 3;justify-self:start}
+.logo{display:block;height:34px;width:auto}
+.logo .dot{fill:var(--red)}
+.bar nav{grid-column:3 / 5;display:flex;justify-content:space-between;gap:20px}
+
+.open{display:grid;grid-template-columns:repeat(4,1fr);padding:clamp(36px,5vw,76px) var(--gut) clamp(32px,3.6vw,56px);row-gap:28px;align-items:end}
+.open h1{grid-column:1 / 4;font-size:clamp(42px,6.5vw,118px);line-height:.96;letter-spacing:-.05em;text-wrap:balance}
+.open div{grid-column:4;padding-bottom:.4em}
+.open div p+p{margin-top:14px}
+
+.word{display:grid;grid-template-columns:repeat(4,1fr)}
+.panel{position:relative;display:grid;place-items:center;aspect-ratio:1/1.08;border:0;padding:0;font:inherit;cursor:pointer;color:var(--r);background:var(--f);overflow:hidden}
+.panel svg{width:100%;height:auto;display:block}
+.p1{--f:var(--pink);--r:var(--wine)}
+.p2{--f:var(--green);--r:var(--pear)}
+.p3{--f:var(--red);--r:var(--blush)}
+.p4{--f:var(--gold);--r:var(--bark)}
+.ring{fill:none;stroke:var(--r);stroke-width:35;transform-origin:100px 100px;transition:stroke-dasharray .7s cubic-bezier(.7,0,.2,1),transform .7s cubic-bezier(.7,0,.2,1)}
+.c .ring{stroke-dasharray:278 82;transform:rotate(41deg)}
+.e .ring{stroke-dasharray:317 43;transform:rotate(43deg)}
+.o .ring{stroke-dasharray:361 0}
+.beam{fill:var(--r);transform-origin:38px 100px;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.panel.on .ring{stroke-dasharray:361 0;transform:rotate(221deg)}
+.panel.on .beam{transform:scaleX(0)}
+.gift{position:absolute;width:40%;text-align:center;font-size:clamp(14px,1.45vw,25px);line-height:1.12;letter-spacing:-.02em;opacity:0;transition:opacity .2s}
+.panel.on .gift{opacity:1;transition:opacity .35s .45s}
+
+.classes{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0 0}
+.classes li{padding:0 var(--gut)}
+.classes h3{font-size:clamp(21px,1.75vw,30px);letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.classes p{max-width:30ch}
+
+.further{padding:clamp(36px,4vw,64px) var(--gut) clamp(90px,11vw,180px);display:grid;grid-template-columns:repeat(4,1fr)}
+.further p{grid-column:1 / 4;font-size:clamp(21px,1.75vw,30px);line-height:1.2;letter-spacing:-.03em;max-width:44ch}
+
+.ways{padding:0 var(--gut) clamp(100px,12vw,200px)}
+.ways li{display:grid;grid-template-columns:repeat(4,1fr);align-items:baseline;border-top:1px solid var(--ink);padding:.5rem 0 clamp(20px,2.4vw,40px)}
+.ways li:last-child{border-bottom:1px solid var(--ink)}
+.ways h3{grid-column:1 / 4;font-size:clamp(40px,7.4vw,134px);line-height:1;letter-spacing:-.055em}
+.ways p{grid-column:4}
+
+.night{background:var(--band);color:var(--band-on);display:grid;grid-template-columns:repeat(4,1fr);align-items:end;padding:var(--gut)}
+.night figure{grid-column:1 / 4;margin:0;padding-right:var(--gut)}
+.night svg{display:block;width:100%;height:auto}
+.night .side{grid-column:4;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.night h2{font-size:clamp(26px,2.2vw,40px);line-height:1;letter-spacing:-.045em}
+
+.who{display:grid;grid-template-columns:repeat(4,1fr);padding:clamp(90px,11vw,180px) var(--gut);row-gap:36px}
+.who h2{grid-column:1 / 5;font-size:clamp(30px,4.5vw,82px);line-height:1.03;letter-spacing:-.045em;text-indent:25%;text-wrap:pretty}
+.who p{grid-column:3 / 5;max-width:46ch}
+
+.call{background:var(--lead);color:var(--lead-on);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:clamp(32px,3.4vw,56px) var(--gut)}
+.call .ask{grid-column:1 / 4;font-size:clamp(32px,3.6vw,64px);line-height:.98;letter-spacing:-.05em;text-wrap:balance}
+.call .note{font-size:17px;line-height:1.45;letter-spacing:0;margin-top:18px;max-width:44ch}
+.loop{grid-column:4;justify-self:end;width:100%;max-width:280px;aspect-ratio:1;border-radius:50%;border:clamp(34px,3.3vw,46px) solid var(--lead-on);display:grid;place-items:center;text-align:center;text-decoration:none;font-size:clamp(20px,1.7vw,26px);line-height:1.05;letter-spacing:-.045em;transition:background .25s,color .25s}
+.loop:hover{background:var(--lead-on);color:var(--lead)}
+
+footer{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 0;padding:20px var(--gut) 32px;font-size:15px}
+footer p{padding-right:24px;max-width:34ch}
+
+@media (prefers-reduced-motion:no-preference){
+  .panel svg{animation:settle 1.3s cubic-bezier(.2,.8,.2,1)}
+  .p2 svg{animation-delay:.08s}.p3 svg{animation-delay:.16s}
+  @keyframes settle{from{transform:rotate(-200deg)}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+@media (max-width:800px){
+  .bar{display:flex;justify-content:space-between}
+  .bar nav{gap:18px}
+  .bar nav a:first-child{display:none}
+  .open h1,.open div{grid-column:1 / 5}
+  .open div{max-width:38ch}
+  .gift{display:none}
+  .classes{display:block;padding-top:0}
+  .classes li{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px var(--gut);border-bottom:1px solid var(--ink)}
+  .further p{grid-column:1 / 5}
+  .ways h3,.ways p{grid-column:1 / 5}
+  .ways p{margin-top:8px;max-width:34ch}
+  .night figure,.night .side{grid-column:1 / 5;padding:0}
+  .night .side{margin-top:32px;gap:20px}
+  .who h2{text-indent:0}
+  .who p{grid-column:1 / 5}
+  .call .ask,.loop{grid-column:1 / 5}
+  .loop{justify-self:start;max-width:220px;margin-top:28px}
+  footer p,footer ul{grid-column:1 / 5}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="name" href="#top"><svg class="logo" viewBox="0 0 909 236" role="img" aria-label="eccoai"><g fill="none" stroke="currentColor" stroke-width="35"><circle cx="83" cy="152" r="65" pathLength="360" stroke-dasharray="317 43" transform="rotate(43 83 152)"/><circle cx="262" cy="152" r="65" pathLength="360" stroke-dasharray="278 82" transform="rotate(41 262 152)"/><circle cx="422" cy="152" r="65" pathLength="360" stroke-dasharray="278 82" transform="rotate(41 422 152)"/><circle cx="581" cy="152" r="65"/><circle cx="764" cy="152" r="65"/></g><path fill="currentColor" d="M21 137H148V150H165.500V167H21ZM811.500 69.500H846.500V234.500H811.500ZM868.500 69.500H903.500V234.500H868.500Z"/><circle class="dot" cx="886" cy="27" r="23"/></svg></a>
+  <nav aria-label="Main">
+    <a href="#classes">Workshops</a>
+    <a href="#ways">Services</a>
+    <a href="https://calendly.com/aujena-dupree/30min">Book a call</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="open">
+    <h1>Ecco is Italian for &ldquo;here&nbsp;it&nbsp;is.&rdquo; Every class ends that way.</h1>
+    <div>
+      <p>We teach Tulsa business owners to use Claude on work that is already sitting on their desk. Bring a laptop and one task. Go home with it finished.</p>
+      <p><a href="https://calendly.com/aujena-dupree/30min">Book a free call</a></p>
+    </div>
+  </section>
+
+  <div class="word" aria-label="The word ecco, one letter for each workshop">
+    <button class="panel p1 e" type="button" aria-label="Claude 101: a workspace that knows your business">
+      <svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/><path class="beam" d="M38 85H165V98H182.5V115H38Z"/></svg>
+      <span class="gift">A workspace that knows your business</span>
+    </button>
+    <button class="panel p2 c" type="button" aria-label="Claude Design: your price sheet, designed">
+      <svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg>
+      <span class="gift">Your price sheet, designed</span>
+    </button>
+    <button class="panel p3 c" type="button" aria-label="Automation 101: invoice reminders, drafted every Friday">
+      <svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg>
+      <span class="gift">Invoice reminders, drafted every Friday</span>
+    </button>
+    <button class="panel p4 o" type="button" aria-label="Building a Second Brain: years of notes you can ask questions">
+      <svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg>
+      <span class="gift">Years of notes you can ask questions</span>
+    </button>
+  </div>
+
+  <ul class="classes" id="classes">
+    <li><h3>Claude 101</h3><p>Set up your workspace and settings, then teach Claude what your business does.</p></li>
+    <li><h3>Claude Design</h3><p>Make flyers, one-pagers and shareable pages that look like you hired someone.</p></li>
+    <li><h3>Automation 101</h3><p>Pick the chore you repeat every week and put it on a schedule.</p></li>
+    <li><h3>Building a Second Brain</h3><p>Gather scattered notes and files into one place Claude can work from.</p></li>
+  </ul>
+
+  <div class="further"><p>Done all four? The advanced courses cover researching your market and automating a whole process, from first inquiry to booked customer.</p></div>
+
+  <section class="ways" id="ways" aria-label="Services">
+    <ul>
+      <li><h3>Public workshops</h3><p>Small groups in Tulsa, open to any business owner.</p></li>
+      <li><h3>Team training</h3><p>The same classes at your office, in Tulsa, Stillwater, Langston, Oklahoma City or Norman.</p></li>
+      <li><h3>Private coaching</h3><p>One on one, on the thing you are stuck on.</p></li>
+      <li><h3>Built for you</h3><p>Websites, automations and Claude setups, handed over with a lesson on running them.</p></li>
+    </ul>
+  </section>
+
+  <section class="night">
+    <figure>
+      <svg id="owners" viewBox="0 0 1280 320" role="img" aria-label="226 closed rings, one for each business owner, and one open ring"></svg>
+    </figure>
+    <div class="side">
+      <h2>226 business owners since July 2026.</h2>
+      <p>One ring for each owner we have taught in a workshop or worked with one on one. The open ring is for you.</p>
+    </div>
+  </section>
+
+  <section class="who" id="who">
+    <h2>We aren&rsquo;t engineers. We run our own companies on Claude, and we can show you how.</h2>
+    <p>We hosted events during Tulsa Tech Week 2026. In 2027 you can find us at Tulsa Tech Week, OKC Tech Week and Global Entrepreneurship Week. We&rsquo;re members of Tulsa Remote and Gradient and part of the Build in Tulsa network. Anything we teach, we used on our own business first.</p>
+  </section>
+
+  <section class="call" id="call">
+    <div class="ask">
+      <h2 style="font-size:inherit">What have you been putting off?</h2>
+      <p class="note">Tell us in a free 30 minute call. If Claude is the wrong tool for it, we&rsquo;ll say so.</p>
+    </div>
+    <a class="loop" href="https://calendly.com/aujena-dupree/30min">Book a<br>free call</a>
+  </section>
+</main>
+
+<footer>
+  <p>Claude workshops and coaching for Oklahoma business owners.</p>
+  <p>Teaching in Tulsa, Stillwater, Langston, Oklahoma City and Norman.</p>
+  <ul>
+    <li><a href="#classes">Workshops</a></li>
+    <li><a href="#ways">Services</a></li>
+    <li><a href="https://calendly.com/aujena-dupree/30min">Book a free call</a></li>
+  </ul>
+  <p>&copy; 2026 eccoai</p>
+</footer>
+
+
+<script>
+(function(){
+  // Close a letter when pointed at, focused, or tapped.
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var notes=[].slice.call(document.querySelectorAll('.classes li'));
+  var timers=[];
+  function show(i){panels.forEach(function(p,n){p.classList.toggle('on',n===i)})}
+  function stop(){timers.forEach(clearTimeout);timers=[]}
+  panels.concat(notes).forEach(function(el,n){
+    var i=n%4;
+    el.addEventListener('pointerenter',function(){stop();show(i)});
+    el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')show(-1)});
+  });
+  panels.forEach(function(p,i){
+    p.addEventListener('focus',function(){stop();show(i)});
+    p.addEventListener('blur',function(){show(-1)});
+    p.addEventListener('click',function(){stop();show(i)});
+  });
+  // One pass on load so the idea reads without a mouse, then rest as the word.
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    [0,1,2,3,-1].forEach(function(i,n){timers.push(setTimeout(function(){show(i)},2600+n*1700))});
+  }
+
+  // 226 closed rings, then one left open.
+  var svg=document.getElementById('owners'),ns='http://www.w3.org/2000/svg';
+  var phone=matchMedia('(max-width: 800px)');
+  function draw(){
+    var cols=phone.matches?20:32;
+    svg.textContent='';
+    svg.setAttribute('viewBox','0 0 '+cols*40+' '+Math.ceil(227/cols)*40);
+    for(var n=0;n<227;n++){
+      var g=document.createElementNS(ns,'circle'),x=20+(n%cols)*40,y=20+Math.floor(n/cols)*40;
+      var o={cx:x,cy:y,r:11.5,fill:'none',stroke:'currentColor','stroke-width':6.5,pathLength:360};
+      if(n===226){o['stroke-dasharray']='278 82';o.transform='rotate(41 '+x+' '+y+')'}
+      for(var k in o)g.setAttribute(k,o[k]);
+      svg.appendChild(g);
+    }
+  }
+  draw();phone.addEventListener('change',draw);
+})();
+</script>
+</body>
+</html>
