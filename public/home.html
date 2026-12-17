@@ -60,6 +60,7 @@ a:focus-visible,.panel:focus-visible{outline:3px solid var(--ink);outline-offset
 
 .word{display:grid;grid-template-columns:repeat(4,1fr)}
 .panel{position:relative;display:grid;place-items:center;aspect-ratio:1/1.08;border:0;padding:0;font:inherit;cursor:pointer;color:var(--r);background:var(--f);overflow:hidden}
+.panel{text-decoration:none}
 .panel svg{width:100%;height:auto;display:block}
 .p1{--f:var(--pink);--r:var(--wine)}
 .p2{--f:var(--green);--r:var(--pear)}
@@ -117,6 +118,40 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
 .sign .spin{transform-box:fill-box;transform-origin:center;transform:rotate(calc((var(--q) - 1)*300deg))}
 .sign .drop{fill:var(--gold);transform:translateY(calc((var(--q) - 1)*190px))}
 
+/* Class view: the panel you pressed grows to fill the screen and its ring travels with it, closing around the take-home. */
+.rooms{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;color:inherit}
+.rooms::backdrop{background:none}
+.room{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;background:var(--f);color:var(--r);display:none}
+.room.here,.room.was{display:block}
+.room.here{z-index:1}
+.room a:focus-visible,.room button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.room h2:focus{outline:0}
+.top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 var(--gut);background:var(--f)}
+.top nav{display:flex;margin-left:-4px}
+.top nav a{width:48px;height:48px;padding:2px;display:block}
+.top nav svg{display:block;width:100%;height:100%}
+.big.on .ring{stroke-dasharray:361 0;transform:rotate(221deg)}
+.big.on .beam{transform:scaleX(0)}
+.top nav a:not(.on) svg{opacity:.42}
+.top nav a:hover svg{opacity:1}
+.shut{font:inherit;color:inherit;background:none;border:0;padding:12px 0;cursor:pointer;text-underline-offset:.22em}
+.shut:hover{text-decoration:underline}
+.plan{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;min-height:calc(100% - 72px);padding:clamp(10px,1.4vw,24px) 0 clamp(24px,2.4vw,40px)}
+.plan h2{margin-inline:var(--gut);font-size:min(7.5vw,17vh);line-height:.94;letter-spacing:-.055em;white-space:nowrap}
+.big{grid-column:2;grid-row:1 / 3;align-self:center;justify-self:end;margin-right:var(--gut);width:min(100% - 2*var(--gut),100vh - 120px);display:grid;place-items:center;position:relative;container-type:inline-size}
+.big svg{width:100%;display:block;transform-origin:0 0}
+.big p{position:absolute;width:44%;text-align:center;font-size:6cqw;line-height:1.04;letter-spacing:-.04em;text-wrap:balance;opacity:0}
+.big.on p{opacity:1;transition:opacity .35s .4s}
+.do{display:grid;grid-template-columns:1fr 1fr;align-self:end;row-gap:clamp(20px,2.4vw,40px);padding-top:32px}
+.do>*{margin-inline:var(--gut)}
+.do .for{grid-column:1 / 3;font-size:clamp(21px,1.75vw,30px);line-height:1.2;letter-spacing:-.03em;max-width:27ch;text-wrap:balance}
+.do h3{font-weight:500;margin-bottom:8px}
+.do ol{margin:0;padding:0;list-style:none}
+.do li+li{margin-top:10px}
+.do p+h3{margin-top:22px}
+.next{margin-top:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
 @media (prefers-reduced-motion:no-preference){
   .panel svg{animation:settle 1.3s cubic-bezier(.2,.8,.2,1)}
   .p2 svg{animation-delay:.08s}.p3 svg{animation-delay:.16s}
@@ -169,6 +204,21 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
   footer .sign{margin-top:0}
   footer ul,footer .where{grid-column:span 2}
 }
+@media (max-height:760px) and (min-aspect-ratio:1/1){.big{align-self:start}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){.do{display:block}.do>*+*{margin-top:24px}}
+@media (max-width:1100px) and (min-height:521px),(max-aspect-ratio:1/1){
+  .plan{display:block}
+  .plan h2{font-size:min(15.5vw,120px)}
+  .big{width:min(100% - 2*var(--gut),62vh);margin:clamp(12px,3vw,28px) var(--gut) 0}
+  .do{padding-top:28px;row-gap:28px}
+}
+@media (max-width:600px){
+  .do{display:block}
+  .do>*+*{margin-top:28px}
+  .do a{display:inline-block;padding:11px 0}
+  .next{margin-top:0}
+  .top{height:64px}
+}
 @media (max-width:360px){
   .logo{height:28px}
   .bar nav{gap:14px}
@@ -196,29 +246,29 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
   </section>
 
   <div class="word" aria-label="The word ecco, one letter for each workshop">
-    <button class="panel p1 e" type="button" aria-label="Claude 101: a workspace that knows your business">
+    <a class="panel p1 e" href="#claude-101" aria-haspopup="dialog" aria-label="Claude 101: a workspace that knows your business">
       <svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/><path class="beam" d="M38 85H165V98H182.5V115H38Z"/></svg>
       <span class="gift">A workspace that knows your business</span>
-    </button>
-    <button class="panel p2 c" type="button" aria-label="Claude Design: your price sheet, designed">
+    </a>
+    <a class="panel p2 c" href="#claude-design" aria-haspopup="dialog" aria-label="Claude Design: your price sheet, designed">
       <svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg>
       <span class="gift">Your price sheet, designed</span>
-    </button>
-    <button class="panel p3 c" type="button" aria-label="Automation 101: invoice reminders, drafted every Friday">
+    </a>
+    <a class="panel p3 c" href="#automation-101" aria-haspopup="dialog" aria-label="Automation 101: invoice reminders, drafted every Friday">
       <svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg>
       <span class="gift">Invoice reminders, drafted every Friday</span>
-    </button>
-    <button class="panel p4 o" type="button" aria-label="Building a Second Brain: years of notes you can ask questions">
+    </a>
+    <a class="panel p4 o" href="#second-brain" aria-haspopup="dialog" aria-label="Building a Second Brain: years of notes you can ask questions">
       <svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg>
       <span class="gift">Years of notes you can ask questions</span>
-    </button>
+    </a>
   </div>
 
   <ul class="classes" id="classes">
-    <li><h3>Claude 101</h3><p>Set up your workspace and settings, then teach Claude what your business does.</p></li>
-    <li><h3>Claude Design</h3><p>Make flyers, one-pagers and shareable pages that look like you hired someone.</p></li>
-    <li><h3>Automation 101</h3><p>Pick the chore you repeat every week and put it on a schedule.</p></li>
-    <li><h3>Building a Second Brain</h3><p>Gather scattered notes and files into one place Claude can work from.</p></li>
+    <li id="claude-101"><h3><a href="#claude-101">Claude 101</a></h3><p>Set up your workspace and settings, then teach Claude what your business does.</p></li>
+    <li id="claude-design"><h3><a href="#claude-design">Claude Design</a></h3><p>Make flyers, one-pagers and shareable pages that look like you hired someone.</p></li>
+    <li id="automation-101"><h3><a href="#automation-101">Automation 101</a></h3><p>Pick the chore you repeat every week and put it on a schedule.</p></li>
+    <li id="second-brain"><h3><a href="#second-brain">Building a Second Brain</a></h3><p>Gather scattered notes and files into one place Claude can work from.</p></li>
   </ul>
 
   <div class="further"><p>Done all four? The advanced courses cover researching your market and automating a whole process, from first inquiry to booked customer. <a href="https://calendly.com/aujena-dupree/30min">Contact us for details</a></p></div>
@@ -279,6 +329,78 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
   <svg class="sign" viewBox="0 0 904 236" role="img" aria-label="eccoai"><g fill="none" stroke="currentColor" stroke-width="35"><g class="spin"><circle cx="83" cy="152" r="65" stroke="none"/><circle cx="83" cy="152" r="65" pathLength="360" stroke-dasharray="317 43" transform="rotate(43 83 152)"/></g><g class="spin"><circle cx="262" cy="152" r="65" stroke="none"/><circle cx="262" cy="152" r="65" pathLength="360" stroke-dasharray="278 82" transform="rotate(41 262 152)"/></g><g class="spin"><circle cx="422" cy="152" r="65" stroke="none"/><circle cx="422" cy="152" r="65" pathLength="360" stroke-dasharray="278 82" transform="rotate(41 422 152)"/></g><g class="spin"><circle cx="581" cy="152" r="65" stroke="none"/><circle cx="581" cy="152" r="65"/></g><g class="spin"><circle cx="764" cy="152" r="65" stroke="none"/><circle cx="764" cy="152" r="65"/></g></g><path fill="currentColor" d="M21 137H148V150H165.500V167H21ZM811.500 69.500H846.500V234.500H811.500ZM868.500 69.500H903.500V234.500H868.500Z"/><circle class="drop" cx="886" cy="27" r="23"/></svg>
 </footer>
 
+<!-- One full-screen view per class. A letter opens its own; each has a link of its own, such as /#claude-101. -->
+<dialog class="rooms" aria-label="Class details">
+  <article class="room p1" aria-labelledby="claude-101-name">
+    <div class="top">
+      <nav aria-label="Classes"><a class="e on" href="#claude-101" aria-label="Claude 101" aria-current="true"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/><path class="beam" d="M38 85H165V98H182.5V115H38Z"/></svg></a><a class="c" href="#claude-design" aria-label="Claude Design"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a><a class="c" href="#automation-101" aria-label="Automation 101"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a><a class="o" href="#second-brain" aria-label="Building a Second Brain"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a></nav>
+      <button class="shut" type="button">Close</button>
+    </div>
+    <div class="plan">
+      <h2 id="claude-101-name" tabindex="-1">Claude<br>101</h2>
+      <div class="big e"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/><path class="beam" d="M38 85H165V98H182.5V115H38Z"/></svg><p><span class="sr">You go home with: </span>A workspace that knows your business</p></div>
+      <div class="do">
+        <p class="for">Start here, even if you have never opened Claude.</p>
+        <div><h3>In class</h3><ol><li>Set up your account, your settings and your first project.</li><li>Tell Claude what you sell, who buys it and how you like to sound.</li><li>Hand it one real task from your desk, then correct the answer together.</li><li>Learn what to double-check before you use anything it gives you.</li></ol></div>
+        <div><h3>Bring</h3><p>A laptop and one task you keep putting off.</p>
+          <h3>Dates, or a class at your office</h3><p><a href="https://calendly.com/aujena-dupree/30min">Book a free call</a></p>
+          <p class="next"><a href="#claude-design">See Claude Design</a></p></div>
+      </div>
+    </div>
+  </article>
+  <article class="room p2" aria-labelledby="claude-design-name">
+    <div class="top">
+      <nav aria-label="Classes"><a class="e" href="#claude-101" aria-label="Claude 101"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/><path class="beam" d="M38 85H165V98H182.5V115H38Z"/></svg></a><a class="c on" href="#claude-design" aria-label="Claude Design" aria-current="true"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a><a class="c" href="#automation-101" aria-label="Automation 101"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a><a class="o" href="#second-brain" aria-label="Building a Second Brain"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a></nav>
+      <button class="shut" type="button">Close</button>
+    </div>
+    <div class="plan">
+      <h2 id="claude-design-name" tabindex="-1">Claude<br>Design</h2>
+      <div class="big c"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg><p><span class="sr">You go home with: </span>Your price sheet, designed</p></div>
+      <div class="do">
+        <p class="for">For owners who make their own flyers, or keep meaning to.</p>
+        <div><h3>In class</h3><ol><li>Show Claude your logo, your colors and a few things you like.</li><li>Make the piece you need right now: a flyer, a price sheet, a one-pager.</li><li>Say what looks off in plain words and watch it change.</li><li>Save it to print, or send it to a customer.</li></ol></div>
+        <div><h3>Bring</h3><p>A laptop, your logo and the flyer or price sheet you are tired of.</p>
+          <h3>Dates, or a class at your office</h3><p><a href="https://calendly.com/aujena-dupree/30min">Book a free call</a></p>
+          <p class="next"><a href="#automation-101">See Automation 101</a></p></div>
+      </div>
+    </div>
+  </article>
+  <article class="room p3" aria-labelledby="automation-101-name">
+    <div class="top">
+      <nav aria-label="Classes"><a class="e" href="#claude-101" aria-label="Claude 101"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/><path class="beam" d="M38 85H165V98H182.5V115H38Z"/></svg></a><a class="c" href="#claude-design" aria-label="Claude Design"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a><a class="c on" href="#automation-101" aria-label="Automation 101" aria-current="true"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a><a class="o" href="#second-brain" aria-label="Building a Second Brain"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a></nav>
+      <button class="shut" type="button">Close</button>
+    </div>
+    <div class="plan">
+      <h2 id="automation-101-name" tabindex="-1">Automation<br>101</h2>
+      <div class="big c"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg><p><span class="sr">You go home with: </span>Invoice reminders, drafted every Friday</p></div>
+      <div class="do">
+        <p class="for">For the chore that comes back every week.</p>
+        <div><h3>In class</h3><ol><li>Pick one chore and write down how you do it today.</li><li>Connect the one tool it needs, such as your email or calendar.</li><li>Run it together and correct it until it comes out right.</li><li>Put it on a schedule. You still approve what goes to customers.</li></ol></div>
+        <div><h3>Bring</h3><p>A laptop, the login for the tool you want to connect and the chore you like least.</p>
+          <h3>Dates, or a class at your office</h3><p><a href="https://calendly.com/aujena-dupree/30min">Book a free call</a></p>
+          <p class="next"><a href="#second-brain">See Building a Second Brain</a></p></div>
+      </div>
+    </div>
+  </article>
+  <article class="room p4" aria-labelledby="second-brain-name">
+    <div class="top">
+      <nav aria-label="Classes"><a class="e" href="#claude-101" aria-label="Claude 101"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/><path class="beam" d="M38 85H165V98H182.5V115H38Z"/></svg></a><a class="c" href="#claude-design" aria-label="Claude Design"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a><a class="c" href="#automation-101" aria-label="Automation 101"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a><a class="o on" href="#second-brain" aria-label="Building a Second Brain" aria-current="true"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg></a></nav>
+      <button class="shut" type="button">Close</button>
+    </div>
+    <div class="plan">
+      <h2 id="second-brain-name" tabindex="-1">Building a<br>Second Brain</h2>
+      <div class="big o"><svg viewBox="12 12 176 176" aria-hidden="true"><circle class="ring" cx="100" cy="100" r="65" pathLength="360"/></svg><p><span class="sr">You go home with: </span>Years of notes you can ask questions</p></div>
+      <div class="do">
+        <p class="for">For owners whose business lives in their head, their inbox and a stack of notebooks.</p>
+        <div><h3>In class</h3><ol><li>Gather the notes and files you actually go looking for.</li><li>Sort them into one place Claude can read.</li><li>Ask it questions, and check the answers against your own notes.</li><li>Set up a simple way to keep adding to it.</li></ol></div>
+        <div><h3>Bring</h3><p>A laptop and your messiest folder.</p>
+          <h3>Dates, or a class at your office</h3><p><a href="https://calendly.com/aujena-dupree/30min">Book a free call</a></p>
+          <p class="next"><a href="#claude-101">See Claude 101</a></p></div>
+      </div>
+    </div>
+  </article>
+</dialog>
+
 
 <script>
 (function(){
@@ -296,12 +418,80 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
   panels.forEach(function(p,i){
     p.addEventListener('focus',function(){stop();show(i)});
     p.addEventListener('blur',function(){show(-1)});
-    p.addEventListener('click',function(){stop();show(i)});
   });
   // One pass on load so the idea reads without a mouse, then rest as the word.
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     [0,1,2,3,-1].forEach(function(i,n){timers.push(setTimeout(function(){show(i)},2600+n*1700))});
   }
+
+  // Class view. The address keeps up (/#claude-101), so each class can be linked to and Back closes it.
+  var view=document.querySelector('.rooms'),rooms=[].slice.call(view.querySelectorAll('.room'));
+  var ids=notes.map(function(n){return n.id}),at=-1,pushed=false,busy=null;
+  var still=function(){return matchMedia('(prefers-reduced-motion: reduce)').matches};
+  var glide={duration:720,easing:'cubic-bezier(.7,0,.2,1)',fill:'backwards'};
+  function from(i){
+    // The pressed letter's box, as a clip on the full-screen view, and the ring's path out of it.
+    var b=panels[i].getBoundingClientRect(),s=panels[i].querySelector('svg').getBoundingClientRect();
+    var t=rooms[i].querySelector('.big svg').getBoundingClientRect();
+    if(b.bottom<0||b.top>innerHeight)return null;
+    return {clip:'inset('+b.top+'px '+(innerWidth-b.right)+'px '+(innerHeight-b.bottom)+'px '+b.left+'px)',
+      ring:'translate('+(s.left-t.left)+'px,'+(s.top-t.top)+'px) scale('+s.width/t.width+')'};
+  }
+  function words(i){return rooms[i].querySelectorAll('.top,.plan h2,.do')}
+  function settle(){if(busy){var f=busy;busy=null;f()}}
+  function enter(i,quick){
+    settle();stop();
+    if(i===at)return;
+    var old=at,room=rooms[i],big=room.querySelector('.big');at=i;
+    rooms.forEach(function(r,n){r.classList.toggle('here',n===i);r.classList.toggle('was',n===old)});
+    if(!view.open){document.documentElement.style.overflow='hidden';view.showModal()}
+    room.scrollTop=0;room.querySelector('h2').focus({preventScroll:true});
+    big.classList.remove('on');
+    var done=function(){rooms.forEach(function(r){r.classList.remove('was')})};
+    if(quick||still()){big.classList.add('on');done();return}
+    var a,start=old<0?from(i):null;
+    if(start){
+      a=room.animate([{clipPath:start.clip},{clipPath:'inset(0px 0px 0px 0px)'}],glide);
+      big.querySelector('svg').animate([{transform:start.ring},{transform:'none'}],glide);
+      words(i).forEach(function(w){w.animate([{opacity:0},{opacity:1}],{duration:350,delay:480,fill:'backwards'})});
+    }else{
+      a=room.animate([{clipPath:i>old?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],glide);
+    }
+    setTimeout(function(){if(at===i)big.classList.add('on')},start?260:420);
+    busy=done;a.onfinish=function(){if(busy===done)settle()};
+  }
+  function leave(){
+    settle();
+    if(at<0)return;
+    var i=at,room=rooms[i],start=still()?null:from(i);at=-1;
+    var done=function(){view.close();document.documentElement.style.overflow='';room.classList.remove('here');
+      document.activeElement&&document.activeElement.blur();panels[i].focus({preventScroll:true});show(-1)};
+    if(!start){done();return}
+    room.scrollTop=0;
+    room.querySelector('.big').classList.remove('on');
+    words(i).forEach(function(w){w.animate([{opacity:0},{opacity:0}],{duration:800})});
+    var keep={duration:560,easing:glide.easing,fill:'forwards'};
+    var ring=room.querySelector('.big svg').animate([{transform:'none'},{transform:start.ring}],keep);
+    var a=room.animate([{clipPath:'inset(0px 0px 0px 0px)'},{clipPath:start.clip}],keep);
+    busy=function(){done();a.cancel();ring.cancel()};
+    var mine=busy;a.onfinish=function(){if(busy===mine)settle()};
+  }
+  function exit(){
+    leave();
+    try{if(pushed){pushed=false;history.back()}else history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'),i=a?ids.indexOf(a.getAttribute('href').slice(1)):-1;
+    if(i<0||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();
+    var was=at;enter(i);
+    try{if(was<0){history.pushState(null,'','#'+ids[i]);pushed=true}else history.replaceState(null,'','#'+ids[i])}catch(x){}
+  });
+  view.addEventListener('cancel',function(e){e.preventDefault();exit()});
+  view.querySelectorAll('.shut').forEach(function(b){b.addEventListener('click',exit)});
+  function follow(){var i=ids.indexOf(location.hash.slice(1));if(i<0){pushed=false;leave()}else enter(i,true)}
+  addEventListener('popstate',follow);
+  if(ids.indexOf(location.hash.slice(1))>=0)follow();
 
   // Scroll-linked motion, read straight from position so it runs both ways and never gets stuck.
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -339,7 +529,7 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
   // Large letters carry built-in space on their left. Shift each block so its ink sits on the margin.
   var pen=document.createElement('canvas').getContext('2d');
   function hang(){
-    document.querySelectorAll('.open h1,.slide h3,.who h2,.call h2,.call .note,.night h2,.say').forEach(function(el){
+    document.querySelectorAll('.open h1,.slide h3,.who h2,.call h2,.call .note,.night h2,.say,.plan h2').forEach(function(el){
       var f=getComputedStyle(el),size=parseFloat(f.fontSize);
       pen.letterSpacing=f.letterSpacing;
       pen.font=f.fontWeight+' '+size+'px '+f.fontFamily;
