@@ -90,10 +90,10 @@ a:focus-visible,.panel:focus-visible{outline:3px solid var(--ink);outline-offset
 .slide h3{font-size:min(12.6vw,32vh);line-height:1.04;letter-spacing:-.06em;white-space:nowrap}
 .slide p{font-size:clamp(21px,1.75vw,30px);line-height:1.2;letter-spacing:-.03em;max-width:27ch;text-wrap:balance;margin-top:clamp(12px,1.4vw,24px)}
 .slide svg{display:none}
-.live{height:470vh}
-.live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.live{--d:min(46vh,72vw);height:470vh}
+.live .stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
 .live .slide{position:absolute;inset:0;padding-bottom:0}
-.live .slide svg{display:block;position:absolute;left:0;bottom:0;width:min(46vh,72vw);height:min(46vh,72vw);will-change:transform}
+.live .slide svg{display:block;position:absolute;left:0;bottom:0;width:var(--d);height:var(--d);will-change:transform}
 .live .slide div{will-change:transform}
 
 .night{background:var(--band);color:var(--band-on);display:grid;grid-template-columns:repeat(4,1fr);align-items:end;padding:clamp(24px,2.6vw,42px) 0}
@@ -124,25 +124,54 @@ footer .sign{grid-column:1 / 5;display:block;width:calc(100% - 2*var(--gut));hei
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
+@media (max-width:1100px){
+  .open h1,.open div{grid-column:1 / 5}
+  .open div{max-width:46ch;margin-top:26px;padding-bottom:0}
+  .who{display:block}
+  .who p{margin-top:24px;max-width:52ch}
+}
+/* Upright screens: service names stack so they can run huge. */
+@media (max-aspect-ratio:4/5){
+  .slide h3{font-size:min(20vw,17vh);line-height:.94;white-space:normal;max-width:5.6em}
+  .slide p{margin-top:clamp(16px,3vw,28px)}
+}
+/* Phones held sideways. */
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  .live{--d:38vh}
+  .slide h3{font-size:min(11vw,28vh)}
+  .slide p{font-size:19px;margin-top:8px;max-width:38ch}
+}
+/* Thumb-sized links. */
+@media (max-width:800px),(pointer:coarse){
+  .bar nav a,footer li a{display:inline-block;padding:11px 0}
+  .bar nav{margin-block:-11px}
+  footer ul{margin-top:-11px}
+  .open div a{display:inline-block;padding:11px 0}
+  .open div p+p{margin-top:4px}
+  .further a{white-space:nowrap}
+}
 @media (max-width:800px){
   .bar{display:flex;justify-content:space-between}
-  .bar nav{gap:18px}
+  .bar nav{gap:18px;white-space:nowrap}
   .bar nav a:first-child{display:none}
-  .open h1,.open div{grid-column:1 / 5}
-  .open div{max-width:38ch}
-  .gift{display:none}
+  .word{grid-template-columns:1fr 1fr}
+  .panel{aspect-ratio:1}
+  .gift{width:48%;font-size:clamp(12px,3.6vw,26px)}
   .classes{display:block;padding-top:0}
   .classes li{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 var(--gut);padding:18px 0;border-bottom:1px solid var(--ink)}
   .further p{grid-column:1 / 5}
   .night figure,.night .side{grid-column:1 / 5;padding:0}
   .night .side{margin-top:32px;gap:20px}
-  .who{display:block}
-  .who p{margin-top:24px;max-width:44ch}
+  .night h2{text-wrap:balance}
   .call .ask,.loop{grid-column:1 / 5}
   .loop{justify-self:start;max-width:220px;margin-top:28px}
   footer .say{grid-column:1 / 5;margin-bottom:18px}
   footer .sign{margin-top:0}
   footer ul,footer .where{grid-column:span 2}
+}
+@media (max-width:360px){
+  .logo{height:28px}
+  .bar nav{gap:14px}
 }
 </style>
 </head>
